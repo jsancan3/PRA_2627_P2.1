@@ -32,13 +32,12 @@ public:
         return out;
     }
 
-    // Implementación de los métodos heredados de Dict<V> apoyándose en BSTree<T>
     void insert(std::string key, V value) override {
         TableEntry<V> entry(key, value);
         tree->insert(entry);
     }
 
-    V search(std::string key) const override {
+    V search(std::string key) override {
         TableEntry<V> target(key);
         return tree->search(target).value;
     }
@@ -50,7 +49,7 @@ public:
         return val;
     }
 
-    int entries() const override {
+    int entries() override {
         return tree->size();
     }
 };
